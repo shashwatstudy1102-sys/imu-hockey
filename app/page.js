@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import HeroArt from '@/components/HeroArt'
+import HeroVideo from '@/components/HeroVideo'
 import { createClient } from '@/lib/supabase/server'
 
 export const dynamic = 'force-dynamic'
@@ -30,17 +31,7 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <video
-          className="hero-video"
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          poster="/hero-poster.jpg"
-          aria-hidden="true"
-        >
-          <source src="/hero-loop.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo />
         <div className="hero-video-overlay" aria-hidden="true" />
         <div className="hero-glow" />
         <div className="hero-bg-word" aria-hidden="true">HOCKEY</div>
