@@ -33,9 +33,9 @@ export default async function Home() {
         <video
           className="hero-video"
           autoPlay
-          loop
           muted
           playsInline
+          preload="auto"
           poster="/hero-poster.jpg"
           aria-hidden="true"
         >

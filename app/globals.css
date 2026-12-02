@@ -245,7 +245,6 @@ a { color: inherit; text-decoration: none; }
   100% { transform: translateX(260%); }
 }
 /* Hero Background Video */
-/* Hero Background Video */
 .hero {
   position: relative;
   overflow: hidden;
@@ -266,7 +265,6 @@ a { color: inherit; text-decoration: none; }
 .hero-video-overlay {
   position: absolute;
   inset: 0;
-  /* Darker navy on the left for sharp white/gold text, clearer on the right for the turf action */
   background:
     linear-gradient(
       90deg,
@@ -284,7 +282,6 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
-/* Preserve existing absolute positioning — only raise z-index */
 .hero-glow,
 .hero-bg-word,
 .waves {
