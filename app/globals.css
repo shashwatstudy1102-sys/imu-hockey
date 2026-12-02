@@ -311,3 +311,338 @@ a { color: inherit; text-decoration: none; }
     display: none;
   }
 }
+/* =========================================
+   REALISTIC HOCKEY STICK NAVIGATION BAR
+   ========================================= */
+.real-stick-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12px 28px 38px;
+  margin-bottom: -38px; /* Melts smoothly into the hero section below */
+  background: linear-gradient(
+    180deg,
+    rgba(4, 13, 26, 0.96) 0%,
+    rgba(4, 13, 26, 0.86) 62%,
+    rgba(4, 13, 26, 0.42) 84%,
+    rgba(4, 13, 26, 0) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.real-stick-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1420px;
+  height: 124px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Softly blurred hockey stick acting as an atmospheric background layer */
+.real-stick-img {
+  position: absolute;
+  left: 1%;
+  top: -4%;
+  width: 98%;
+  height: 112%;
+  object-fit: fill;
+  filter: blur(4.5px) saturate(0.92) brightness(0.76) contrast(1.08);
+  /* Feathers all four edges so there is zero hard border or grey fringe */
+  -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 18%,
+      #000 78%,
+      transparent 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 5%,
+      #000 95%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 18%,
+      #000 78%,
+      transparent 100%
+    );
+  mask-composite: intersect;
+  pointer-events: none;
+  user-select: none;
+}
+
+.real-stick-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.6% 0 2.8%;
+}
+
+/* Brand & Crest */
+.real-stick-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.real-stick-brand:hover {
+  opacity: 0.94;
+  transform: translateY(-1px);
+}
+
+.real-stick-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  border: 1.5px solid rgba(245, 184, 46, 0.7);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+  flex-shrink: 0;
+}
+
+.real-stick-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(4, 13, 26, 0.9);
+}
+
+.real-stick-uni {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #e2e8f0;
+}
+
+.real-stick-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #f5b82e;
+}
+
+.real-stick-sub {
+  font-size: 0.66rem;
+  color: #cbd5e1;
+  margin-top: 1px;
+}
+
+/* Navigation Links */
+.real-stick-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.real-stick-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 8px 18px;
+}
+
+.real-stick-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(4, 13, 26, 0.9);
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.real-stick-link:hover,
+.real-stick-link.active {
+  color: #fde08d;
+  transform: translateY(-1px);
+}
+
+.real-ball-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fde08d 100%);
+  box-shadow: 0 0 10px rgba(253, 224, 141, 0.95);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.real-stick-link:hover .real-ball-dot,
+.real-stick-link.active .real-ball-dot {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Sleek Admin Login CTA */
+.real-stick-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fcd34d 0%, #eab308 100%);
+  color: #051020;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, box-shadow 0.3s ease;
+}
+
+.real-stick-login:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 24px rgba(245, 184, 46, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+.real-stick-login-mobile,
+.stick-toggle,
+.real-stick-toggle {
+  display: none;
+}
+
+/* Mobile Layout */
+@media (max-width: 1024px) {
+  .real-stick-header {
+    padding: 10px 14px 20px;
+    margin-bottom: -20px;
+  }
+
+  .real-stick-stage {
+    height: 70px;
+    background: rgba(6, 19, 38, 0.92);
+    border-radius: 14px;
+    border: 1px solid rgba(245, 184, 46, 0.35);
+  }
+
+  .real-stick-img {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    object-fit: cover;
+    filter: blur(4px);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .real-stick-overlay {
+    padding: 8px 16px;
+  }
+
+  .real-stick-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .real-stick-login {
+    display: none;
+  }
+
+  .real-stick-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+
+  .real-stick-toggle span {
+    width: 24px;
+    height: 2.5px;
+    background: #f5b82e;
+    border-radius: 2px;
+  }
+
+  .real-stick-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(6, 19, 38, 0.96);
+    border: 1px solid rgba(245, 184, 46, 0.35);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78);
+  }
+
+  .real-stick-nav.is-open {
+    display: flex;
+  }
+
+  .real-stick-links {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0;
+    gap: 14px;
+  }
+
+  .real-stick-link {
+    flex-direction: row;
+    gap: 10px;
+    font-size: 1rem;
+  }
+
+  .real-stick-login-mobile {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding: 10px;
+    border-radius: 999px;
+    background: #f5b82e;
+    color: #051020;
+    font-weight: 800;
+    text-decoration: none;
+  }
+}
