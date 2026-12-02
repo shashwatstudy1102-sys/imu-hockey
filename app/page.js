@@ -30,6 +30,18 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
+        <video
+          className="hero-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/hero-poster.jpg"
+          aria-hidden="true"
+        >
+          <source src="/hero-loop.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-video-overlay" aria-hidden="true" />
         <div className="hero-glow" />
         <div className="hero-bg-word" aria-hidden="true">HOCKEY</div>
         <div className="container hero-inner">
